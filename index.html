@@ -1,0 +1,1842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AeroNova | International Airport</title>
+
+<!-- TAILWIND CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                navy: "#101b35",
+                skyblue: "#48b9ed",
+                aqua: "#42d6c7",
+                violet: "#8b5cf6"
+            },
+            fontFamily: {
+                sans: ["DM Sans", "sans-serif"],
+                display: ["Playfair Display", "serif"]
+            }
+        }
+    }
+}
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f5f8fc;
+    color: #101b35;
+    overflow-x: hidden;
+}
+
+:root {
+    --navy: #101b35;
+    --blue: #48b9ed;
+    --purple: #8b5cf6;
+}
+
+.glass {
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.55);
+}
+
+.glass-dark {
+    background: rgba(12,25,51,.76);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.rainbow-line {
+    background: linear-gradient(
+        90deg,
+        #f45b69,
+        #f8b44c,
+        #f1dc59,
+        #42c58b,
+        #48b9ed,
+        #8b5cf6,
+        #ef69b3
+    );
+    background-size: 300% 100%;
+    animation: rainbow 7s linear infinite;
+}
+
+.rainbow-text {
+    background: linear-gradient(
+        90deg,
+        #ff617b,
+        #f5a74b,
+        #42c58b,
+        #48b9ed,
+        #9c69f5,
+        #ef69b3
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rainbow 6s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+}
+
+.hero {
+    background:
+        linear-gradient(90deg, rgba(7,19,43,.90), rgba(7,19,43,.38)),
+        url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.float {
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.pulse-dot {
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(45,210,150,.5);
+    }
+    50% {
+        box-shadow: 0 0 0 9px rgba(45,210,150,0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-link {
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: #48b9ed;
+}
+
+.flight-tab {
+    transition: .3s;
+}
+
+.flight-tab.active {
+    background: #101b35;
+    color: white;
+}
+
+.flight-row {
+    transition: .3s;
+}
+
+.flight-row:hover {
+    background: #f0f7ff;
+}
+
+.service-card {
+    transition: .4s;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 45px rgba(20,50,90,.12);
+}
+
+.destination-card img {
+    transition: transform .7s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.1);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg,#38bdf8,#6366f1);
+    color: white;
+    transition: .3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(99,102,241,.3);
+}
+
+.btn-dark {
+    background: #101b35;
+    color: white;
+    transition: .3s;
+}
+
+.btn-dark:hover {
+    background: #263b63;
+    transform: translateY(-3px);
+}
+
+.mobile-nav {
+    display: none;
+}
+
+.mobile-nav.open {
+    display: flex;
+}
+
+.modal {
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-panel {
+    transform: translateY(25px) scale(.97);
+    transition: .3s;
+}
+
+.modal.open .modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+.toast {
+    opacity: 0;
+    transform: translate(-50%,100px);
+    transition: .35s;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#48b9ed,#8b5cf6);
+    border-radius: 20px;
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #48b9ed !important;
+    box-shadow: 0 0 0 3px rgba(72,185,237,.12);
+}
+
+@media(max-width:768px) {
+    .hero {
+        background-position: 60% center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+
+<div class="rainbow-line h-1.5"></div>
+
+<div class="bg-[#101b35] text-white text-center py-2 text-xs tracking-widest">
+    <i class="fa-solid fa-earth-africa mr-2"></i>
+    ONE WORLD. MANY IDENTITIES. EVERYONE IS WELCOME.
+</div>
+
+
+<!-- NAVIGATION -->
+
+<header class="glass sticky top-0 z-50 px-5 md:px-12 py-4">
+
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+        <a href="#home" class="flex items-center gap-3">
+
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 text-white flex items-center justify-center">
+                <i class="fa-solid fa-plane-up text-xl"></i>
+            </div>
+
+            <div>
+                <h1 class="font-extrabold text-xl tracking-tight">
+                    AERO<span class="rainbow-text">NOVA</span>
+                </h1>
+                <p class="text-[9px] tracking-[3px] text-gray-500 font-bold">
+                    INTERNATIONAL AIRPORT
+                </p>
+            </div>
+
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold">
+
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#flights" class="nav-link">Flights</a>
+            <a href="#destinations" class="nav-link">Destinations</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#contact" class="nav-link">Contact</a>
+
+        </nav>
+
+        <div class="flex items-center gap-4">
+
+            <button id="bookingOpen" class="hidden sm:block btn-primary rounded-full px-6 py-3 text-xs font-bold">
+                BOOK A FLIGHT <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+
+            <button id="menuButton" class="lg:hidden text-2xl" aria-label="Open navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav flex-col gap-5 pt-6 pb-3 text-sm font-semibold lg:hidden">
+        <a href="#home">Home</a>
+        <a href="#flights">Flights</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#bookingOpen">Book a Flight</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section id="home" class="hero min-h-[680px] md:min-h-[740px] flex items-center relative">
+
+    <div class="max-w-7xl mx-auto px-5 md:px-12 py-24 w-full">
+
+        <div class="hero-content max-w-3xl text-white">
+
+            <div class="glass-dark inline-flex rounded-full px-5 py-3 items-center gap-3 text-xs tracking-widest mb-8">
+
+                <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></span>
+
+                YOUR JOURNEY STARTS HERE
+
+            </div>
+
+            <h2 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight">
+
+                Beyond The
+                <span class="rainbow-text">Ordinary.</span>
+
+            </h2>
+
+            <p class="text-gray-200 leading-8 text-base md:text-lg mt-7 max-w-xl">
+
+                Discover a new way to travel. Experience world-class
+                airport facilities, seamless journeys and connections
+                that bring the world closer together.
+
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-9">
+
+                <a href="#flights" class="btn-primary rounded-full px-8 py-4 font-bold text-sm">
+                    <i class="fa-solid fa-plane-departure mr-2"></i>
+                    EXPLORE FLIGHTS
+                </a>
+
+                <a href="#services" class="glass-dark rounded-full px-8 py-4 font-bold text-sm hover:bg-white/20 transition">
+                    DISCOVER OUR AIRPORT
+                </a>
+
+            </div>
+
+            <div class="flex gap-8 md:gap-14 mt-16 flex-wrap">
+
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold">120+</h3>
+                    <p class="text-gray-300 text-xs mt-2">Global Routes</p>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold">65+</h3>
+                    <p class="text-gray-300 text-xs mt-2">Destinations</p>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold">24/7</h3>
+                    <p class="text-gray-300 text-xs mt-2">Airport Support</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full h-2 rainbow-line"></div>
+
+</section>
+
+
+<!-- QUICK INFORMATION -->
+
+<section class="max-w-7xl mx-auto px-5 md:px-12 -mt-12 relative z-20">
+
+    <div class="glass rounded-3xl shadow-2xl p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+        <div class="flex gap-4 items-center">
+
+            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+            <div>
+                <p class="text-gray-400 text-xs">LOCAL DEVICE TIME</p>
+                <h3 id="clock" class="font-bold text-xl tabular-nums">--:--:--</h3>
+            </div>
+
+        </div>
+
+        <div class="flex gap-4 items-center">
+
+            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div>
+                <p class="text-gray-400 text-xs">AIRPORT LOCATION</p>
+                <h3 class="font-bold">AeroNova City</h3>
+            </div>
+
+        </div>
+
+        <div class="flex gap-4 items-center">
+
+            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-plane"></i>
+            </div>
+
+            <div>
+                <p class="text-gray-400 text-xs">FLIGHT INFORMATION</p>
+                <h3 class="font-bold">View Flight Board</h3>
+            </div>
+
+        </div>
+
+        <div class="flex gap-4 items-center">
+
+            <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-xl">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <p class="text-gray-400 text-xs">CUSTOMER SUPPORT</p>
+                <h3 class="font-bold">Available 24/7</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLIGHT INFORMATION -->
+
+<section id="flights" class="max-w-7xl mx-auto px-5 md:px-12 py-24">
+
+    <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-10 reveal">
+
+        <div>
+            <span class="text-sky-500 font-bold text-xs tracking-widest">
+                TRAVEL INFORMATION
+            </span>
+
+            <h2 class="font-display text-4xl md:text-5xl font-bold mt-3">
+                Flight Information
+            </h2>
+
+            <p class="text-gray-400 mt-3">
+                Find your flight and stay updated on your journey.
+            </p>
+        </div>
+
+        <span class="text-xs text-gray-400">
+            <i class="fa-solid fa-circle-info mr-2"></i>
+            Sample flight data for demonstration
+        </span>
+
+    </div>
+
+
+    <!-- FLIGHT SEARCH -->
+
+    <div class="bg-white shadow-xl rounded-3xl p-6 md:p-8 border border-gray-100 mb-8 reveal">
+
+        <div class="flex flex-col md:flex-row gap-4">
+
+            <div class="flex-1">
+                <label class="text-xs font-bold text-gray-500 mb-2 block">SEARCH FLIGHT</label>
+
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-gray-400"></i>
+
+                    <input id="flightSearch" type="search"
+                    placeholder="Flight number or destination"
+                    class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-11 pr-4 py-3 text-sm">
+                </div>
+            </div>
+
+            <div class="md:w-56">
+                <label class="text-xs font-bold text-gray-500 mb-2 block">FLIGHT TYPE</label>
+
+                <select id="flightType" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm">
+                    <option value="all">All Flights</option>
+                    <option value="Departure">Departures</option>
+                    <option value="Arrival">Arrivals</option>
+                </select>
+            </div>
+
+            <div class="flex items-end">
+                <button id="flightSearchButton" class="btn-dark rounded-xl px-8 py-3 w-full md:w-auto font-bold text-sm">
+                    SEARCH
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FLIGHT BOARD -->
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden reveal">
+
+        <div class="p-6 md:p-8 border-b flex flex-col sm:flex-row justify-between gap-5">
+
+            <div>
+                <h3 class="font-bold text-xl">Airport Flight Board</h3>
+                <p class="text-xs text-gray-400 mt-2">Illustrative flight schedule</p>
+            </div>
+
+            <div class="flex gap-2">
+
+                <button class="flight-tab active px-5 py-3 rounded-full text-xs font-bold" data-type="all">
+                    ALL
+                </button>
+
+                <button class="flight-tab px-5 py-3 rounded-full text-xs font-bold bg-gray-100" data-type="Departure">
+                    DEPARTURES
+                </button>
+
+                <button class="flight-tab px-5 py-3 rounded-full text-xs font-bold bg-gray-100" data-type="Arrival">
+                    ARRIVALS
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[720px] text-left">
+
+                <thead class="bg-gray-50 text-xs text-gray-400 uppercase tracking-wider">
+
+                    <tr>
+                        <th class="p-5">Flight</th>
+                        <th class="p-5">Destination / Origin</th>
+                        <th class="p-5">Type</th>
+                        <th class="p-5">Time</th>
+                        <th class="p-5">Terminal</th>
+                        <th class="p-5">Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="flightTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="emptyFlights" class="hidden text-center py-12 text-gray-400">
+            No matching flights found.
+        </div>
+
+        <div class="p-5 border-t text-center text-xs text-gray-400">
+            Demonstration schedule — not connected to live aviation systems.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DESTINATIONS -->
+
+<section id="destinations" class="bg-[#101b35] text-white py-24 px-5 md:px-12">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-12 reveal">
+
+            <div>
+                <span class="text-sky-400 text-xs font-bold tracking-widest">
+                    EXPLORE THE WORLD
+                </span>
+
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-4">
+                    Where Will You Go?
+                </h2>
+
+                <p class="text-gray-400 mt-3">
+                    Get inspired by some of the world's most exciting destinations.
+                </p>
+            </div>
+
+            <span class="text-sm text-gray-400">
+                DISCOVER MORE <i class="fa-solid fa-arrow-right ml-2"></i>
+            </span>
+
+        </div>
+
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="destination-card rounded-2xl overflow-hidden relative h-[350px] group reveal">
+
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=700&q=85"
+                class="absolute inset-0 w-full h-full object-cover"
+                alt="Paris city">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+
+                <div class="absolute bottom-0 p-6">
+                    <p class="text-xs tracking-widest text-sky-300">FRANCE</p>
+                    <h3 class="font-display text-3xl font-bold mt-2">Paris</h3>
+                    <p class="text-gray-300 text-xs mt-2">The city of lights</p>
+                </div>
+
+            </div>
+
+
+            <div class="destination-card rounded-2xl overflow-hidden relative h-[350px] group reveal">
+
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=85"
+                class="absolute inset-0 w-full h-full object-cover"
+                alt="New York city">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+
+                <div class="absolute bottom-0 p-6">
+                    <p class="text-xs tracking-widest text-sky-300">USA</p>
+                    <h3 class="font-display text-3xl font-bold mt-2">New York</h3>
+                    <p class="text-gray-300 text-xs mt-2">The city that never sleeps</p>
+                </div>
+
+            </div>
+
+
+            <div class="destination-card rounded-2xl overflow-hidden relative h-[350px] group reveal">
+
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=85"
+                class="absolute inset-0 w-full h-full object-cover"
+                alt="Dubai city">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+
+                <div class="absolute bottom-0 p-6">
+                    <p class="text-xs tracking-widest text-sky-300">UAE</p>
+                    <h3 class="font-display text-3xl font-bold mt-2">Dubai</h3>
+                    <p class="text-gray-300 text-xs mt-2">Luxury and innovation</p>
+                </div>
+
+            </div>
+
+
+            <div class="destination-card rounded-2xl overflow-hidden relative h-[350px] group reveal">
+
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=700&q=85"
+                class="absolute inset-0 w-full h-full object-cover"
+                alt="Tokyo city">
+
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent"></div>
+
+                <div class="absolute bottom-0 p-6">
+                    <p class="text-xs tracking-widest text-sky-300">JAPAN</p>
+                    <h3 class="font-display text-3xl font-bold mt-2">Tokyo</h3>
+                    <p class="text-gray-300 text-xs mt-2">A world of possibilities</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AIRPORT SERVICES -->
+
+<section id="services" class="max-w-7xl mx-auto px-5 md:px-12 py-24">
+
+    <div class="text-center mb-14 reveal">
+
+        <span class="text-sky-500 text-xs font-bold tracking-widest">
+            WORLD-CLASS FACILITIES
+        </span>
+
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-4">
+            Airport Services
+        </h2>
+
+        <p class="text-gray-400 mt-4">
+            Everything you need for a comfortable journey.
+        </p>
+
+    </div>
+
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-couch"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">VIP Lounges</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Enjoy comfortable relaxation areas and premium lounge experiences.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-blue-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">Shopping</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Explore duty-free shopping, fashion, gifts and travel essentials.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-purple-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">Restaurants</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Discover restaurants, cafés and refreshing food options.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-green-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-wheelchair"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">Accessibility</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Accessible facilities and assistance for travellers with different needs.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-pink-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">Car Parking</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Convenient parking information and ground transportation options.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-yellow-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+        <div class="service-card bg-white rounded-3xl p-8 border border-gray-100 reveal">
+
+            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+
+            <h3 class="font-bold text-xl mt-7">Free Wi-Fi</h3>
+
+            <p class="text-gray-400 text-sm leading-7 mt-3">
+                Stay connected with internet access throughout your journey.
+            </p>
+
+            <a href="#contact" class="inline-block mt-6 text-indigo-600 font-bold text-sm">
+                LEARN MORE →
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about" class="bg-white py-24 px-5 md:px-12">
+
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+
+        <div class="reveal">
+
+            <img src="https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1000&q=85"
+            alt="Airport aircraft"
+            class="w-full h-[450px] object-cover rounded-3xl shadow-xl">
+
+        </div>
+
+        <div class="reveal">
+
+            <span class="text-sky-500 text-xs font-bold tracking-widest">
+                ABOUT AERONOVA
+            </span>
+
+            <h2 class="font-display text-4xl md:text-5xl font-bold mt-5 leading-tight">
+                Connecting People.
+                <span class="rainbow-text">Connecting Dreams.</span>
+            </h2>
+
+            <p class="text-gray-500 leading-8 mt-6">
+                AeroNova is a conceptual international airport brand
+                designed around comfort, innovation, accessibility
+                and a world where every traveller feels welcome.
+            </p>
+
+            <p class="text-gray-500 leading-8 mt-4">
+                We believe travel should connect cultures, create
+                opportunities and bring people together regardless
+                of background or identity.
+            </p>
+
+            <div class="flex gap-5 mt-8">
+
+                <div class="w-12 h-12 rounded-full rainbow-line flex items-center justify-center text-white">
+                    <i class="fa-solid fa-earth-africa"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-bold">A World Without Boundaries</h3>
+                    <p class="text-xs text-gray-400 mt-2">
+                        Welcoming every traveller.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LGBTQ+ INCLUSIVE SECTION -->
+
+<section class="px-5 md:px-12 py-20">
+
+    <div class="max-w-7xl mx-auto glass rounded-[35px] overflow-hidden shadow-xl reveal">
+
+        <div class="grid md:grid-cols-2">
+
+            <div class="p-8 md:p-14">
+
+                <span class="rainbow-text font-bold text-xs tracking-widest">
+                    TRAVEL BELONGS TO EVERYONE
+                </span>
+
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-5">
+                    Every Identity.
+                    Every Journey.
+                    <span class="rainbow-text">One World.</span>
+                </h2>
+
+                <p class="text-gray-500 leading-8 mt-6">
+                    We celebrate diversity and respect for all.
+                    Our airport concept embraces LGBTQ+ travellers
+                    and everyone who deserves to feel safe,
+                    respected and welcome.
+                </p>
+
+                <a href="#contact" class="btn-dark inline-block rounded-full px-8 py-4 mt-8 font-bold text-sm">
+                    GET IN TOUCH
+                </a>
+
+            </div>
+
+            <div class="rainbow-line min-h-[300px] flex items-center justify-center p-10">
+
+                <div class="glass rounded-3xl p-10 text-center w-full max-w-sm float">
+
+                    <i class="fa-solid fa-earth-americas text-6xl text-white"></i>
+
+                    <h3 class="font-display text-4xl text-white font-bold mt-6">
+                        Everyone Belongs.
+                    </h3>
+
+                    <p class="text-white/90 mt-4 text-sm">
+                        Love. Respect. Freedom. Connection.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="max-w-7xl mx-auto px-5 md:px-12 py-24">
+
+    <div class="text-center mb-12 reveal">
+
+        <span class="text-sky-500 font-bold text-xs tracking-widest">
+            WE ARE HERE TO HELP
+        </span>
+
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-4">
+            Contact AeroNova
+        </h2>
+
+        <p class="text-gray-400 mt-4">
+            Have a question? Send our airport team a message.
+        </p>
+
+    </div>
+
+
+    <div class="grid md:grid-cols-2 gap-10">
+
+        <div class="bg-[#101b35] text-white rounded-3xl p-8 md:p-10">
+
+            <h3 class="font-display text-3xl font-bold">
+                Get in Touch
+            </h3>
+
+            <p class="text-gray-400 mt-4 leading-7">
+                Our support team is ready to assist with your
+                travel questions and airport enquiries.
+            </p>
+
+            <div class="mt-10 space-y-7">
+
+                <div class="flex gap-5 items-center">
+
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-sky-400">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-400 text-xs">LOCATION</p>
+                        <h4 class="font-bold mt-1">AeroNova City, Nigeria</h4>
+                    </div>
+
+                </div>
+
+
+                <div class="flex gap-5 items-center">
+
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-sky-400">
+                        <i class="fa-solid fa-envelope text-xl"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-400 text-xs">EMAIL</p>
+                        <h4 class="font-bold mt-1">support@aeronova.example</h4>
+                    </div>
+
+                </div>
+
+
+                <div class="flex gap-5 items-center">
+
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-sky-400">
+                        <i class="fa-solid fa-clock text-xl"></i>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-400 text-xs">SUPPORT HOURS</p>
+                        <h4 class="font-bold mt-1">24 Hours / 7 Days</h4>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="bg-white shadow-xl rounded-3xl p-8 md:p-10">
+
+            <form id="contactForm" class="space-y-5">
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">YOUR NAME</label>
+                    <input id="contactName" required type="text"
+                    placeholder="Enter your full name"
+                    class="w-full bg-gray-50 border rounded-xl px-5 py-4 text-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">EMAIL ADDRESS</label>
+                    <input id="contactEmail" required type="email"
+                    placeholder="Enter your email"
+                    class="w-full bg-gray-50 border rounded-xl px-5 py-4 text-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">SUBJECT</label>
+                    <select id="contactSubject" class="w-full bg-gray-50 border rounded-xl px-5 py-4 text-sm">
+                        <option>General Enquiry</option>
+                        <option>Flight Information</option>
+                        <option>Airport Services</option>
+                        <option>Accessibility Support</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">MESSAGE</label>
+                    <textarea id="contactMessage" required
+                    placeholder="How can we help you?"
+                    class="w-full bg-gray-50 border rounded-xl px-5 py-4 text-sm h-32"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary w-full py-4 rounded-xl font-bold">
+                    SEND MESSAGE <i class="fa-solid fa-paper-plane ml-2"></i>
+                </button>
+
+            </form>
+
+            <p id="contactFeedback" class="text-center text-sm text-green-600 mt-5" aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-[#101b35] text-white px-5 md:px-12 pt-16 pb-8">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-12">
+
+            <div class="lg:col-span-2">
+
+                <h2 class="text-3xl font-extrabold">
+                    AERO<span class="rainbow-text">NOVA</span>
+                </h2>
+
+                <p class="text-gray-400 leading-7 mt-5 max-w-sm text-sm">
+                    Beyond the ordinary. Connecting people,
+                    cultures and destinations through the
+                    experience of modern travel.
+                </p>
+
+                <div class="flex gap-5 mt-7 text-xl">
+
+                    <a href="#" aria-label="Instagram" class="hover:text-sky-400"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook" class="hover:text-sky-400"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="X" class="hover:text-sky-400"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="TikTok" class="hover:text-sky-400"><i class="fa-brands fa-tiktok"></i></a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold mb-6">Quick Links</h3>
+
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#home" class="hover:text-white">Home</a></li>
+                    <li><a href="#flights" class="hover:text-white">Flight Information</a></li>
+                    <li><a href="#destinations" class="hover:text-white">Destinations</a></li>
+                    <li><a href="#services" class="hover:text-white">Airport Services</a></li>
+                    <li><a href="#about" class="hover:text-white">About Us</a></li>
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold mb-6">Passenger Help</h3>
+
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#contact" class="hover:text-white">Contact Us</a></li>
+                    <li><a href="#contact" class="hover:text-white">Customer Support</a></li>
+                    <li><a href="#services" class="hover:text-white">Accessibility</a></li>
+                    <li><a href="#services" class="hover:text-white">Facilities</a></li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="rainbow-line h-1 rounded-full mb-7"></div>
+
+        <div class="flex flex-col md:flex-row justify-between gap-4 text-xs text-gray-400">
+
+            <p>© 2026 AeroNova International Airport. Concept Website.</p>
+
+            <p>BUILT WITH <span class="text-pink-400">♥</span> FOR EVERYONE.</p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BOOKING MODAL -->
+
+<div id="bookingModal" class="modal fixed inset-0 bg-black/60 z-[150] flex items-center justify-center p-4">
+
+    <div class="modal-panel bg-white rounded-3xl p-7 md:p-9 w-full max-w-xl max-h-[90vh] overflow-y-auto relative">
+
+        <button id="bookingClose" class="absolute right-7 top-7 text-xl text-gray-500" aria-label="Close booking">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <span class="text-sky-500 text-xs font-bold tracking-widest">PLAN YOUR JOURNEY</span>
+
+        <h2 class="font-display text-3xl font-bold mt-3">Flight Enquiry</h2>
+
+        <p class="text-gray-400 text-sm mt-2">
+            Submit your travel enquiry.
+        </p>
+
+        <form id="bookingForm" class="mt-7 space-y-4">
+
+            <div class="grid sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">FROM</label>
+                    <input id="bookingFrom" required placeholder="Departure city"
+                    class="w-full border rounded-xl px-4 py-3 text-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">TO</label>
+                    <input id="bookingTo" required placeholder="Destination"
+                    class="w-full border rounded-xl px-4 py-3 text-sm">
+                </div>
+
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">DEPARTURE DATE</label>
+                    <input id="bookingDate" type="date" required
+                    class="w-full border rounded-xl px-4 py-3 text-sm">
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">TRIP TYPE</label>
+                    <select id="tripType" class="w-full border rounded-xl px-4 py-3 text-sm">
+                        <option>One Way</option>
+                        <option>Return</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">PASSENGERS</label>
+                    <select id="passengers" class="w-full border rounded-xl px-4 py-3 text-sm">
+                        <option>1 Passenger</option>
+                        <option>2 Passengers</option>
+                        <option>3 Passengers</option>
+                        <option>4 Passengers</option>
+                        <option>5 Passengers</option>
+                        <option>6 Passengers</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold mb-2 block">TRAVEL CLASS</label>
+                    <select id="travelClass" class="w-full border rounded-xl px-4 py-3 text-sm">
+                        <option>Economy</option>
+                        <option>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div>
+                <label class="text-xs font-bold mb-2 block">YOUR EMAIL</label>
+                <input id="bookingEmail" type="email" required
+                placeholder="Enter your email"
+                class="w-full border rounded-xl px-4 py-3 text-sm">
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-4 rounded-xl font-bold">
+                SUBMIT FLIGHT ENQUIRY →
+            </button>
+
+        </form>
+
+        <p class="text-xs text-gray-400 text-center mt-4">
+            This is a demonstration enquiry, not an actual flight reservation.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" role="status" aria-live="polite"
+class="toast fixed bottom-7 left-1/2 z-[200] bg-[#101b35] text-white rounded-full px-7 py-4 text-sm shadow-2xl whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-green-400 mr-2"></i>
+    Success!
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ==========================================
+// 1. LIVE DIGITAL CLOCK
+// ==========================================
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+
+// ==========================================
+// 2. SAMPLE FLIGHT DATABASE
+// ==========================================
+
+const flights = [
+
+    {
+        number: "AN204",
+        destination: "London, UK",
+        type: "Departure",
+        time: "08:30",
+        terminal: "T1",
+        status: "On Time"
+    },
+
+    {
+        number: "AN315",
+        destination: "Dubai, UAE",
+        type: "Departure",
+        time: "10:15",
+        terminal: "T2",
+        status: "Boarding"
+    },
+
+    {
+        number: "AN428",
+        destination: "Paris, France",
+        type: "Arrival",
+        time: "11:40",
+        terminal: "T1",
+        status: "Landed"
+    },
+
+    {
+        number: "AN512",
+        destination: "New York, USA",
+        type: "Departure",
+        time: "13:20",
+        terminal: "T3",
+        status: "On Time"
+    },
+
+    {
+        number: "AN623",
+        destination: "Tokyo, Japan",
+        type: "Arrival",
+        time: "14:45",
+        terminal: "T2",
+        status: "Delayed"
+    },
+
+    {
+        number: "AN734",
+        destination: "Accra, Ghana",
+        type: "Departure",
+        time: "16:00",
+        terminal: "T1",
+        status: "Boarding"
+    },
+
+    {
+        number: "AN845",
+        destination: "Johannesburg, South Africa",
+        type: "Arrival",
+        time: "18:30",
+        terminal: "T3",
+        status: "On Time"
+    },
+
+    {
+        number: "AN956",
+        destination: "Lagos, Nigeria",
+        type: "Departure",
+        time: "20:15",
+        terminal: "T2",
+        status: "On Time"
+    }
+
+];
+
+
+// ==========================================
+// 3. FLIGHT BOARD
+// ==========================================
+
+const flightTable = document.getElementById("flightTable");
+
+let activeFlightType = "all";
+
+function renderFlights() {
+
+    const search = document.getElementById("flightSearch")
+        .value.toLowerCase().trim();
+
+    const type = document.getElementById("flightType").value;
+
+    const selectedType = type === "all"
+        ? activeFlightType
+        : type;
+
+    const filtered = flights.filter(flight => {
+
+        const matchesSearch =
+            flight.number.toLowerCase().includes(search) ||
+            flight.destination.toLowerCase().includes(search);
+
+        const matchesType =
+            selectedType === "all" ||
+            flight.type === selectedType;
+
+        return matchesSearch && matchesType;
+
+    });
+
+    document.getElementById("emptyFlights")
+        .classList.toggle("hidden", filtered.length > 0);
+
+    flightTable.innerHTML = filtered.map(flight => {
+
+        let statusColor = "bg-green-100 text-green-700";
+
+        if(flight.status === "Boarding") {
+            statusColor = "bg-blue-100 text-blue-700";
+        }
+
+        if(flight.status === "Delayed") {
+            statusColor = "bg-red-100 text-red-700";
+        }
+
+        return `
+
+        <tr class="flight-row border-t border-gray-100">
+
+            <td class="p-5 font-bold">${flight.number}</td>
+
+            <td class="p-5">${flight.destination}</td>
+
+            <td class="p-5 text-sm">${flight.type}</td>
+
+            <td class="p-5 font-bold">${flight.time}</td>
+
+            <td class="p-5">${flight.terminal}</td>
+
+            <td class="p-5">
+                <span class="${statusColor} px-3 py-2 rounded-full text-xs font-bold">
+                    ${flight.status}
+                </span>
+            </td>
+
+        </tr>
+
+        `;
+
+    }).join("");
+
+}
+
+
+// ==========================================
+// 4. FLIGHT SEARCH
+// ==========================================
+
+document.getElementById("flightSearchButton")
+.addEventListener("click", renderFlights);
+
+document.getElementById("flightSearch")
+.addEventListener("input", renderFlights);
+
+document.getElementById("flightType")
+.addEventListener("change", renderFlights);
+
+
+// ==========================================
+// 5. FLIGHT TABS
+// ==========================================
+
+document.querySelectorAll(".flight-tab").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        document.querySelectorAll(".flight-tab").forEach(tab => {
+
+            tab.classList.remove("active");
+            tab.classList.add("bg-gray-100");
+
+        });
+
+        this.classList.add("active");
+        this.classList.remove("bg-gray-100");
+
+        activeFlightType = this.dataset.type;
+
+        document.getElementById("flightType").value = "all";
+
+        renderFlights();
+
+    });
+
+});
+
+renderFlights();
+
+
+// ==========================================
+// 6. MOBILE NAVIGATION
+// ==========================================
+
+const menuButton = document.getElementById("menuButton");
+const mobileNav = document.getElementById("mobileNav");
+
+menuButton.addEventListener("click", function() {
+
+    mobileNav.classList.toggle("open");
+
+    this.innerHTML = mobileNav.classList.contains("open")
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+mobileNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        mobileNav.classList.remove("open");
+
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+});
+
+
+// ==========================================
+// 7. BOOKING MODAL
+// ==========================================
+
+const bookingModal = document.getElementById("bookingModal");
+
+function openBooking() {
+
+    bookingModal.classList.add("open");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closeBooking() {
+
+    bookingModal.classList.remove("open");
+
+    document.body.style.overflow = "";
+
+}
+
+document.getElementById("bookingOpen")
+.addEventListener("click", openBooking);
+
+document.getElementById("bookingClose")
+.addEventListener("click", closeBooking);
+
+document.querySelectorAll("#mobileNav a").forEach(link => {
+
+    if(link.textContent.toLowerCase().includes("book")) {
+
+        link.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            openBooking();
+
+        });
+
+    }
+
+});
+
+bookingModal.addEventListener("click", function(event) {
+
+    if(event.target === bookingModal) {
+        closeBooking();
+    }
+
+});
+
+
+// ==========================================
+// 8. SET MINIMUM TRAVEL DATE
+// ==========================================
+
+const dateInput = document.getElementById("bookingDate");
+
+const today = new Date();
+
+const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+].join("-");
+
+dateInput.min = localToday;
+
+
+// ==========================================
+// 9. BOOKING ENQUIRY
+// ==========================================
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const enquiry = {
+
+        reference: "AERO-" + Date.now(),
+
+        from: document.getElementById("bookingFrom").value.trim(),
+
+        to: document.getElementById("bookingTo").value.trim(),
+
+        date: document.getElementById("bookingDate").value,
+
+        trip: document.getElementById("tripType").value,
+
+        passengers: document.getElementById("passengers").value,
+
+        travelClass: document.getElementById("travelClass").value,
+
+        email: document.getElementById("bookingEmail").value.trim(),
+
+        createdAt: new Date().toISOString()
+
+    };
+
+    if(enquiry.from.toLowerCase() === enquiry.to.toLowerCase()) {
+
+        showToast("Choose a different destination!");
+
+        return;
+
+    }
+
+    const enquiries = JSON.parse(
+        localStorage.getItem("aeronovaEnquiries") || "[]"
+    );
+
+    enquiries.push(enquiry);
+
+    localStorage.setItem(
+        "aeronovaEnquiries",
+        JSON.stringify(enquiries)
+    );
+
+    this.reset();
+
+    closeBooking();
+
+    showToast("Enquiry saved successfully!");
+
+});
+
+
+// ==========================================
+// 10. CONTACT FORM
+// ==========================================
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const message = {
+
+        name: document.getElementById("contactName").value.trim(),
+
+        email: document.getElementById("contactEmail").value.trim(),
+
+        subject: document.getElementById("contactSubject").value,
+
+        message: document.getElementById("contactMessage").value.trim(),
+
+        date: new Date().toISOString()
+
+    };
+
+    const messages = JSON.parse(
+        localStorage.getItem("aeronovaMessages") || "[]"
+    );
+
+    messages.push(message);
+
+    localStorage.setItem(
+        "aeronovaMessages",
+        JSON.stringify(messages)
+    );
+
+    this.reset();
+
+    document.getElementById("contactFeedback").textContent =
+        "Thank you! Your message has been saved in this browser demo.";
+
+    showToast("Message saved successfully!");
+
+});
+
+
+// ==========================================
+// 11. TOAST NOTIFICATION
+// ==========================================
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.innerHTML =
+        '<i class="fa-solid fa-circle-check text-green-400 mr-2"></i>' +
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
+
+}
+
+
+// ==========================================
+// 12. SCROLL REVEAL ANIMATION
+// ==========================================
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+
+// ==========================================
+// 13. ESCAPE KEY FOR MODAL
+// ==========================================
+
+document.addEventListener("keydown", function(event) {
+
+    if(event.key === "Escape") {
+
+        closeBooking();
+
+        mobileNav.classList.remove("open");
+
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
